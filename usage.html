@@ -112,56 +112,50 @@
     h1 { margin: 8px 0 0; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.12; letter-spacing: -.045em; }
     .time { color: var(--muted); font-size: 11px; white-space: nowrap; }
 
-    .dashboard { display: grid; grid-template-columns: minmax(350px,.9fr) minmax(390px,1.1fr); gap: 18px; }
+    .dashboard { display: grid; grid-template-columns: minmax(560px,1fr) 278px; gap: 14px; }
     .card { background: rgba(248,244,233,.76); border: 1px solid var(--line); box-shadow: 0 18px 55px rgba(70,60,42,.07); backdrop-filter: blur(7px); }
-    .visual-card { min-height: 560px; padding: 30px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+    .visual-card { min-height: 720px; padding: 28px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
     .card-title { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 3; }
-    .card-title strong { font-size: 13px; }
+    .card-title strong { font-size: 16px; }
     .card-title span { color: var(--muted); font-size: 10px; }
 
-    .device-scene { flex: 1; position: relative; display: grid; place-items: center; min-height: 410px; }
-    .bin { position: relative; width: 220px; height: 270px; margin-top: 85px; border-radius: 14px 14px 34px 34px; background: linear-gradient(100deg, #8c8c81, #b5b3a7 48%, #77786f); box-shadow: inset 16px 0 20px rgba(255,255,255,.14), inset -14px 0 22px rgba(36,36,32,.16), 0 25px 35px rgba(52,46,34,.2); }
-    .bin::before { content: ""; position: absolute; left: -9px; top: -24px; width: 238px; height: 33px; border-radius: 10px; background: linear-gradient(#aaa99f,#787970); box-shadow: 0 7px 10px rgba(36,36,32,.16); }
-    .bin::after { content: "ORGANIC WASTE"; position: absolute; top: 78px; left: 50%; transform: translateX(-50%); padding: 8px 12px; color: rgba(255,255,255,.65); border: 1px solid rgba(255,255,255,.3); font-size: 8px; letter-spacing: .17em; white-space: nowrap; }
-    .sensor { position: absolute; z-index: 4; top: -74px; left: 50%; transform: translateX(-50%); width: 86px; height: 76px; border-radius: 12px 12px 5px 5px; background: #3f413d; box-shadow: 0 10px 20px rgba(36,36,32,.2); }
-    .sensor::before { content: ""; position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 40px; height: 20px; border-radius: 4px; background: #bec9a8; box-shadow: inset 0 0 8px rgba(46,63,37,.35); }
-    .sensor::after { content: ""; position: absolute; bottom: 13px; left: 50%; transform: translateX(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--level-color); box-shadow: 0 0 0 4px color-mix(in srgb, var(--level-color) 20%, transparent); }
-    .device-perfume { position: absolute; z-index: 5; width: 170px; height: 260px; left: calc(50% + 55px); top: 110px; transform: translateX(-50%); filter: drop-shadow(0 20px 14px rgba(48,42,31,.2)); pointer-events: none; }
-    .signal { position: absolute; top: 33px; left: calc(50% + 47px); width: 12px; height: 12px; border: 2px solid var(--pink-deep); border-left: 0; border-bottom: 0; border-radius: 0 100% 0 0; opacity: .7; }
+    .device-scene { flex: 1; position: relative; min-height: 610px; }
+    .device-perfume { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; filter: drop-shadow(0 25px 18px rgba(48,42,31,.13)); pointer-events: none; }
+    .signal { position: absolute; z-index: 4; top: 17%; left: 53%; width: 12px; height: 12px; border: 2px solid var(--pink-deep); border-left: 0; border-bottom: 0; border-radius: 0 100% 0 0; opacity: .7; }
     .signal::before, .signal::after { content: ""; position: absolute; border: inherit; border-left: 0; border-bottom: 0; border-radius: inherit; }
     .signal::before { width: 22px; height: 22px; left: -6px; top: -6px; opacity: .6; }
     .signal::after { width: 34px; height: 34px; left: -12px; top: -12px; opacity: .35; }
-    .odor { position: absolute; width: 36px; height: 95px; top: 78px; left: calc(50% - 75px); opacity: .38; filter: blur(5px); background: linear-gradient(to top, #7d8067, transparent); border-radius: 50%; animation: odor 2.8s ease-in-out infinite; }
-    .mist { position: absolute; right: calc(50% - 164px); top: 205px; width: 120px; height: 70px; opacity: 0; background: radial-gradient(ellipse, rgba(239,156,175,.72), rgba(239,156,175,.2) 48%, transparent 70%); filter: blur(8px); transform: rotate(-24deg); transition: opacity .35s; }
+    .odor { position: absolute; z-index: 3; width: 70px; height: 160px; top: 19%; left: 37%; opacity: .32; filter: blur(10px); background: linear-gradient(to top, #7d8067, transparent); border-radius: 50%; animation: odor 2.8s ease-in-out infinite; }
+    .mist { position: absolute; z-index: 4; right: 13%; top: 43%; width: 190px; height: 95px; opacity: 0; background: radial-gradient(ellipse, rgba(239,156,175,.72), rgba(239,156,175,.2) 48%, transparent 70%); filter: blur(10px); transform: rotate(-20deg); transition: opacity .35s; }
     .visual-card.spraying .mist { opacity: 1; animation: mist 1s ease-in-out infinite; }
     .visual-card.spraying .odor { opacity: .08; }
     .scene-caption { text-align: center; color: var(--muted); font-size: 10px; letter-spacing: .06em; }
 
-    .metrics { display: grid; grid-template-rows: auto 1fr auto; gap: 18px; }
-    .metric-card { padding: 29px 30px; }
+    .metrics { display: grid; align-content: start; gap: 10px; }
+    .metric-card { padding: 20px; }
     .metric-top { display: flex; justify-content: space-between; align-items: flex-start; }
     .metric-top span { color: var(--muted); font-size: 11px; }
-    .value { margin-top: 4px; font-size: clamp(54px,7vw,88px); line-height: 1; letter-spacing: -.07em; font-weight: 600; color: var(--level-color); transition: color .4s; }
-    .value small { margin-left: 6px; color: var(--muted); font-size: 13px; letter-spacing: .04em; }
+    .value { margin-top: 9px; font-size: 48px; line-height: 1; letter-spacing: -.07em; font-weight: 600; color: var(--level-color); transition: color .4s; }
+    .value small { margin-left: 5px; color: var(--muted); font-size: 10px; letter-spacing: .04em; }
     .condition { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 99px; background: rgba(116,135,108,.11); color: var(--level-color); font-size: 10px; font-weight: 700; }
     .condition::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .gauge { height: 15px; margin-top: 25px; padding: 3px; border: 1px solid var(--line); background: rgba(36,36,32,.04); }
+    .gauge { height: 11px; margin-top: 17px; padding: 2px; border: 1px solid var(--line); background: rgba(36,36,32,.04); }
     .gauge-fill { width: 20%; height: 100%; background: var(--level-color); transition: width .55s, background .4s; }
     .gauge-labels { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font-size: 8px; letter-spacing: .08em; }
 
-    .action-card { padding: 30px; display: flex; flex-direction: column; justify-content: space-between; min-height: 230px; }
-    .action-copy h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.03em; }
-    .action-copy p { margin: 0; max-width: 430px; color: var(--muted); font-size: 12px; line-height: 1.75; }
-    .spray-button { width: 100%; min-height: 58px; display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 25px; border: 0; border-radius: 999px; background: var(--pink); box-shadow: 0 9px 25px rgba(220,103,133,.2); cursor: pointer; font-weight: 700; transition: .25s; }
+    .action-card { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 175px; }
+    .action-copy h2 { margin: 0 0 7px; font-size: 17px; letter-spacing: -.03em; }
+    .action-copy p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .spray-button { width: 100%; min-height: 42px; display: flex; justify-content: center; align-items: center; gap: 9px; margin-top: 16px; border: 0; border-radius: 999px; background: var(--pink); box-shadow: 0 7px 18px rgba(220,103,133,.18); cursor: pointer; font-size: 11px; font-weight: 700; transition: .25s; }
     .spray-button:hover:not(:disabled) { transform: translateY(-2px); background: #f2a9ba; box-shadow: 0 13px 30px rgba(220,103,133,.27); }
     .spray-button:disabled { cursor: not-allowed; opacity: .55; box-shadow: none; }
-    .spray-button .drop { width: 12px; height: 16px; border-radius: 100% 0 100% 100%; background: rgba(255,255,255,.75); transform: rotate(-45deg); }
+    .spray-button .drop { width: 9px; height: 12px; border-radius: 100% 0 100% 100%; background: rgba(255,255,255,.75); transform: rotate(-45deg); }
     .spray-button.loading .drop { animation: bounce .65s ease-in-out infinite alternate; }
 
-    .mini-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
-    .mini { padding: 18px; }
+    .mini-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .mini { padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; }
     .mini span { display: block; color: var(--muted); font-size: 9px; letter-spacing: .08em; }
-    .mini strong { display: block; margin-top: 7px; font-size: 16px; }
+    .mini strong { display: block; margin: 0; font-size: 14px; }
 
     .recommendations { display: none; }
     .recommendations.active { display: block; }
@@ -205,7 +199,7 @@
       .page-head { display: block; }
       .time { display: block; margin-top: 10px; }
       .visual-card { min-height: 450px; padding: 22px; }
-      .device-scene { transform: scale(.86); margin: -20px; }
+      .device-scene { min-height: 520px; }
       .metric-card, .action-card { padding: 23px; }
       .mini-grid { grid-template-columns: 1fr; }
       .solution-hero { grid-template-columns: 1fr; padding: 26px; }
@@ -256,8 +250,7 @@
           <div class="card-title"><strong>설치 장치</strong><span>음식물 쓰레기통 · 1층</span></div>
           <div class="device-scene">
             <div class="odor"></div><div class="mist"></div><div class="signal"></div>
-            <div class="bin"><div class="sensor"></div></div>
-            <canvas class="device-perfume" id="devicePerfumeCanvas" aria-label="냄새 야호 3D 향수병"></canvas>
+            <canvas class="device-perfume" id="devicePerfumeCanvas" aria-label="냄새 야호 향수병과 음식물 쓰레기통 3D 설치 장치"></canvas>
           </div>
           <div class="scene-caption" id="sceneCaption">센서가 공기 상태를 실시간으로 감지하고 있습니다.</div>
         </article>
@@ -334,7 +327,6 @@
     const perfumeCanvas = el('devicePerfumeCanvas');
     const perfumeRenderer = new THREE.WebGLRenderer({ canvas: perfumeCanvas, alpha: true, antialias: true });
     perfumeRenderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    perfumeRenderer.setSize(170, 260, false);
     perfumeRenderer.outputColorSpace = THREE.SRGBColorSpace;
     perfumeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
     perfumeRenderer.toneMappingExposure = 0.8;
@@ -342,8 +334,8 @@
     perfumeRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const perfumeScene = new THREE.Scene();
-    const perfumeCamera = new THREE.PerspectiveCamera(34, 170 / 260, 0.1, 50);
-    perfumeCamera.position.set(0, 0.15, 9.2);
+    const perfumeCamera = new THREE.PerspectiveCamera(31, 1, 0.1, 50);
+    perfumeCamera.position.set(0, 0.35, 12.8);
     const perfumePmrem = new THREE.PMREMGenerator(perfumeRenderer);
     perfumeScene.environment = perfumePmrem.fromScene(new RoomEnvironment(), 0.035).texture;
     perfumeScene.add(new THREE.HemisphereLight(0xfff9eb, 0x786650, 0.9));
@@ -355,9 +347,133 @@
     perfumeRim.position.set(4, 1, -2);
     perfumeScene.add(perfumeRim);
 
+    const installation = new THREE.Group();
+    installation.rotation.y = -0.08;
+    perfumeScene.add(installation);
+
+    const steelCanvas = document.createElement('canvas');
+    steelCanvas.width = 512;
+    steelCanvas.height = 512;
+    const steelContext = steelCanvas.getContext('2d');
+    const steelGradient = steelContext.createLinearGradient(0, 0, 512, 0);
+    steelGradient.addColorStop(0, '#666b68');
+    steelGradient.addColorStop(.16, '#b9bcb7');
+    steelGradient.addColorStop(.48, '#e1e0d9');
+    steelGradient.addColorStop(.72, '#a6aaa6');
+    steelGradient.addColorStop(1, '#5f6361');
+    steelContext.fillStyle = steelGradient;
+    steelContext.fillRect(0, 0, 512, 512);
+    for (let x = 0; x < 512; x += 2) {
+      steelContext.fillStyle = x % 7 === 0 ? 'rgba(255,255,255,.08)' : 'rgba(32,38,36,.025)';
+      steelContext.fillRect(x, 0, 1, 512);
+    }
+    const steelTexture = new THREE.CanvasTexture(steelCanvas);
+    steelTexture.colorSpace = THREE.SRGBColorSpace;
+    steelTexture.wrapS = steelTexture.wrapT = THREE.RepeatWrapping;
+    steelTexture.repeat.set(1.25, 1);
+    const steel = new THREE.MeshStandardMaterial({
+      map: steelTexture,
+      bumpMap: steelTexture,
+      bumpScale: .012,
+      color: 0xc6c8c3,
+      roughness: .29,
+      metalness: .82,
+      envMapIntensity: 1.35
+    });
+    const darkSteel = new THREE.MeshStandardMaterial({ color: 0x343936, roughness: .36, metalness: .66 });
+    const rubber = new THREE.MeshStandardMaterial({ color: 0x171a18, roughness: .86 });
+    const binGroup = new THREE.Group();
+    binGroup.position.set(-.85, -.18, 0);
+    installation.add(binGroup);
+
+    const binBody = new THREE.Mesh(new RoundedBoxGeometry(3.75, 4.35, 2.3, 16, .28), steel);
+    binBody.castShadow = true;
+    binBody.receiveShadow = true;
+    binGroup.add(binBody);
+
+    const binInset = new THREE.Mesh(new RoundedBoxGeometry(3.28, 3.75, .055, 10, .18), new THREE.MeshStandardMaterial({ color: 0x8d918c, roughness: .34, metalness: .7 }));
+    binInset.position.set(0, -.05, 1.17);
+    binGroup.add(binInset);
+    for (const x of [-1.42, 1.42]) {
+      const seam = new THREE.Mesh(new RoundedBoxGeometry(.055, 3.85, .065, 4, .02), new THREE.MeshStandardMaterial({ color: 0xe1e2dc, metalness: .75, roughness: .24 }));
+      seam.position.set(x, -.08, 1.205);
+      binGroup.add(seam);
+    }
+
+    const binLid = new THREE.Mesh(new RoundedBoxGeometry(4.02, .42, 2.52, 10, .16), steel);
+    binLid.position.y = 2.27;
+    binLid.rotation.z = -.015;
+    binLid.castShadow = true;
+    binGroup.add(binLid);
+    const lidBand = new THREE.Mesh(new RoundedBoxGeometry(4.08, .13, 2.58, 8, .05), darkSteel);
+    lidBand.position.y = 2.08;
+    binGroup.add(lidBand);
+    const lidHandle = new THREE.Mesh(new RoundedBoxGeometry(1.15, .18, .32, 6, .07), darkSteel);
+    lidHandle.position.set(0, 2.55, -.15);
+    binGroup.add(lidHandle);
+
+    const sensorBox = new THREE.Mesh(new RoundedBoxGeometry(1.28, .92, .58, 8, .12), darkSteel);
+    sensorBox.position.set(.62, 2.78, .15);
+    sensorBox.castShadow = true;
+    binGroup.add(sensorBox);
+    const screen = new THREE.Mesh(
+      new RoundedBoxGeometry(.76, .34, .025, 5, .045),
+      new THREE.MeshStandardMaterial({ color: 0xaebe92, emissive: 0x667754, emissiveIntensity: .5, roughness: .28 })
+    );
+    screen.position.set(.62, 2.87, .452);
+    binGroup.add(screen);
+    const sensorLens = new THREE.Mesh(new THREE.SphereGeometry(.085, 24, 16), new THREE.MeshPhysicalMaterial({ color: 0x222825, roughness: .08, metalness: .15, clearcoat: 1 }));
+    sensorLens.position.set(.16, 2.67, .455);
+    binGroup.add(sensorLens);
+
+    const binLabelCanvas = document.createElement('canvas');
+    binLabelCanvas.width = 640;
+    binLabelCanvas.height = 270;
+    const binLabelContext = binLabelCanvas.getContext('2d');
+    binLabelContext.fillStyle = '#586454';
+    binLabelContext.fillRect(0, 0, 640, 270);
+    binLabelContext.strokeStyle = '#d9ddd2';
+    binLabelContext.lineWidth = 8;
+    binLabelContext.strokeRect(12, 12, 616, 246);
+    binLabelContext.textAlign = 'center';
+    binLabelContext.fillStyle = '#f2f1e9';
+    binLabelContext.font = '700 54px "Noto Sans KR", sans-serif';
+    binLabelContext.fillText('음식물 쓰레기', 320, 115);
+    binLabelContext.font = '26px sans-serif';
+    binLabelContext.fillText('FOOD WASTE · SENSOR BIN', 320, 180);
+    const binLabelTexture = new THREE.CanvasTexture(binLabelCanvas);
+    binLabelTexture.colorSpace = THREE.SRGBColorSpace;
+    const binLabel = new THREE.Mesh(new THREE.PlaneGeometry(2.38, 1.02), new THREE.MeshStandardMaterial({ map: binLabelTexture, roughness: .7 }));
+    binLabel.position.set(0, .17, 1.214);
+    binGroup.add(binLabel);
+
+    const pedal = new THREE.Mesh(new RoundedBoxGeometry(1.15, .2, .75, 7, .09), darkSteel);
+    pedal.position.set(0, -2.38, 1.12);
+    pedal.rotation.x = -.18;
+    binGroup.add(pedal);
+    for (const x of [-1.36, 1.36]) {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.31, .31, .22, 32), rubber);
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(x, -2.33, -.78);
+      binGroup.add(wheel);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .24, 24), steel);
+      hub.rotation.z = Math.PI / 2;
+      hub.position.copy(wheel.position);
+      binGroup.add(hub);
+    }
+
+    const floorShadow = new THREE.Mesh(new THREE.CircleGeometry(3.7, 64), new THREE.ShadowMaterial({ color: 0x3f392f, opacity: .2 }));
+    floorShadow.rotation.x = -Math.PI / 2;
+    floorShadow.scale.y = .42;
+    floorShadow.position.set(-.2, -2.68, .15);
+    floorShadow.receiveShadow = true;
+    perfumeScene.add(floorShadow);
+
     const perfume = new THREE.Group();
     perfume.rotation.set(0.02, -0.32, -0.06);
-    perfumeScene.add(perfume);
+    perfume.position.set(2.32, -.4, .75);
+    perfume.scale.setScalar(.62);
+    installation.add(perfume);
 
     const liquidMaterial = new THREE.MeshPhysicalMaterial({
       color: 0xc4a154,
@@ -486,12 +602,27 @@
 
     function animatePerfume(time) {
       const seconds = time * .001;
-      perfume.position.y = Math.sin(seconds * .9) * .035;
+      perfume.position.y = -.4 + Math.sin(seconds * .9) * .025;
       perfume.rotation.y = -.32 + Math.sin(seconds * .42) * .08;
       perfume.rotation.z += ((state.spraying ? -.16 : -.06) - perfume.rotation.z) * .08;
+      installation.rotation.y = -.08 + Math.sin(seconds * .22) * .012;
       perfumeRenderer.render(perfumeScene, perfumeCamera);
       requestAnimationFrame(animatePerfume);
     }
+
+    function resizeDeviceScene() {
+      const rect = perfumeCanvas.getBoundingClientRect();
+      const width = Math.max(1, Math.round(rect.width));
+      const height = Math.max(1, Math.round(rect.height));
+      perfumeRenderer.setSize(width, height, false);
+      perfumeCamera.aspect = width / height;
+      const compact = perfumeCamera.aspect < .72;
+      perfumeCamera.position.z = compact ? 14.5 : 12.8;
+      installation.scale.setScalar(compact ? .78 : 1);
+      perfumeCamera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resizeDeviceScene).observe(perfumeCanvas);
+    resizeDeviceScene();
     requestAnimationFrame(animatePerfume);
 
     function currentSolution() { return solutions.find(item => state.stench >= item.min && state.stench <= item.max) || solutions[3]; }
@@ -500,6 +631,8 @@
       const high = state.stench >= 80;
       const medium = state.stench >= 50;
       const color = high ? '#c86c68' : medium ? '#c39a55' : '#74876c';
+      screen.material.color.set(high ? 0xc86c68 : medium ? 0xc39a55 : 0xaebe92);
+      screen.material.emissive.set(high ? 0x752e2c : medium ? 0x705326 : 0x667754);
       document.documentElement.style.setProperty('--level-color', color);
       ui.stench.textContent = state.stench;
       ui.gauge.style.width = state.stench + '%';
