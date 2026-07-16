@@ -126,9 +126,7 @@
     .sensor { position: absolute; z-index: 4; top: -74px; left: 50%; transform: translateX(-50%); width: 86px; height: 76px; border-radius: 12px 12px 5px 5px; background: #3f413d; box-shadow: 0 10px 20px rgba(36,36,32,.2); }
     .sensor::before { content: ""; position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 40px; height: 20px; border-radius: 4px; background: #bec9a8; box-shadow: inset 0 0 8px rgba(46,63,37,.35); }
     .sensor::after { content: ""; position: absolute; bottom: 13px; left: 50%; transform: translateX(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--level-color); box-shadow: 0 0 0 4px color-mix(in srgb, var(--level-color) 20%, transparent); }
-    .cartridge { position: absolute; right: -49px; top: 49px; width: 64px; height: 130px; border-radius: 13px 13px 19px 19px; border: 3px solid rgba(255,255,255,.67); background: linear-gradient(90deg, rgba(255,255,255,.38), rgba(225,179,190,.42), rgba(255,255,255,.56)); box-shadow: 5px 12px 18px rgba(48,42,31,.16); }
-    .cartridge::before { content: ""; position: absolute; top: -23px; left: 16px; width: 28px; height: 25px; background: #9a7554; border-radius: 5px 5px 2px 2px; }
-    .cartridge::after { content: "냄새\A야호"; white-space: pre; position: absolute; inset: 34px 7px 22px; display: grid; place-items: center; text-align: center; color: #696257; background: rgba(238,230,210,.78); font-size: 9px; font-weight: 700; line-height: 1.5; }
+    .device-perfume { position: absolute; z-index: 5; width: 170px; height: 260px; left: calc(50% + 55px); top: 110px; transform: translateX(-50%); filter: drop-shadow(0 20px 14px rgba(48,42,31,.2)); pointer-events: none; }
     .signal { position: absolute; top: 33px; left: calc(50% + 47px); width: 12px; height: 12px; border: 2px solid var(--pink-deep); border-left: 0; border-bottom: 0; border-radius: 0 100% 0 0; opacity: .7; }
     .signal::before, .signal::after { content: ""; position: absolute; border: inherit; border-left: 0; border-bottom: 0; border-radius: inherit; }
     .signal::before { width: 22px; height: 22px; left: -6px; top: -6px; opacity: .6; }
@@ -258,7 +256,8 @@
           <div class="card-title"><strong>설치 장치</strong><span>음식물 쓰레기통 · 1층</span></div>
           <div class="device-scene">
             <div class="odor"></div><div class="mist"></div><div class="signal"></div>
-            <div class="bin"><div class="sensor"></div><div class="cartridge"></div></div>
+            <div class="bin"><div class="sensor"></div></div>
+            <canvas class="device-perfume" id="devicePerfumeCanvas" aria-label="냄새 야호 3D 향수병"></canvas>
           </div>
           <div class="scene-caption" id="sceneCaption">센서가 공기 상태를 실시간으로 감지하고 있습니다.</div>
         </article>
@@ -301,7 +300,19 @@
     </main>
   </div>
 
-  <script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
     const state = { stench: 20, battery: 100, spraying: false, cycles: 3, cartridge: 84 };
     const solutions = [
       { min: 0, max: 30, icon: '💧', name: '아쿠아 블루 01', desc: '은은한 수분감으로 일상적인 냄새를 가볍게 정화합니다.' },
@@ -319,6 +330,169 @@
       cartridge: el('cartridgeLevel'), icon: el('solutionIcon'), solutionName: el('solutionName'),
       solutionDescription: el('solutionDescription'), solutionRange: el('solutionRange')
     };
+
+    const perfumeCanvas = el('devicePerfumeCanvas');
+    const perfumeRenderer = new THREE.WebGLRenderer({ canvas: perfumeCanvas, alpha: true, antialias: true });
+    perfumeRenderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    perfumeRenderer.setSize(170, 260, false);
+    perfumeRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    perfumeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    perfumeRenderer.toneMappingExposure = 0.8;
+    perfumeRenderer.shadowMap.enabled = true;
+    perfumeRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const perfumeScene = new THREE.Scene();
+    const perfumeCamera = new THREE.PerspectiveCamera(34, 170 / 260, 0.1, 50);
+    perfumeCamera.position.set(0, 0.15, 9.2);
+    const perfumePmrem = new THREE.PMREMGenerator(perfumeRenderer);
+    perfumeScene.environment = perfumePmrem.fromScene(new RoomEnvironment(), 0.035).texture;
+    perfumeScene.add(new THREE.HemisphereLight(0xfff9eb, 0x786650, 0.9));
+    const perfumeKey = new THREE.DirectionalLight(0xffffff, 2.25);
+    perfumeKey.position.set(-3, 5, 6);
+    perfumeKey.castShadow = true;
+    perfumeScene.add(perfumeKey);
+    const perfumeRim = new THREE.DirectionalLight(0xf2a8bc, 1.15);
+    perfumeRim.position.set(4, 1, -2);
+    perfumeScene.add(perfumeRim);
+
+    const perfume = new THREE.Group();
+    perfume.rotation.set(0.02, -0.32, -0.06);
+    perfumeScene.add(perfume);
+
+    const liquidMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0xc4a154,
+      transparent: true,
+      opacity: 0.88,
+      roughness: 0.18,
+      transmission: 0.14,
+      thickness: 0.8,
+      ior: 1.36,
+      attenuationColor: 0xb58a3e,
+      attenuationDistance: 1.5,
+      clearcoat: 0.75,
+      envMapIntensity: 0.85
+    });
+    const perfumeLiquid = new THREE.Mesh(new RoundedBoxGeometry(2.14, 2.72, .92, 10, .2), liquidMaterial);
+    perfumeLiquid.position.y = -0.77;
+    perfumeLiquid.renderOrder = 1;
+    perfume.add(perfumeLiquid);
+
+    const liquidSurface = new THREE.Mesh(
+      new RoundedBoxGeometry(2.1, .055, .89, 6, .025),
+      new THREE.MeshPhysicalMaterial({ color: 0xd0b66f, transparent: true, opacity: .92, roughness: .1, transmission: .1, clearcoat: 1 })
+    );
+    liquidSurface.position.y = .59;
+    liquidSurface.renderOrder = 1;
+    perfume.add(liquidSurface);
+
+    const glassMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0xdfe5df,
+      transparent: true,
+      opacity: .27,
+      roughness: .1,
+      transmission: .24,
+      thickness: .12,
+      ior: 1.49,
+      attenuationColor: 0xdde8df,
+      attenuationDistance: 3.5,
+      envMapIntensity: 1,
+      clearcoat: 1,
+      clearcoatRoughness: .07,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const perfumeGlass = new THREE.Mesh(new RoundedBoxGeometry(2.5, 3.6, 1.24, 14, .28), glassMaterial);
+    perfumeGlass.position.y = -.52;
+    perfumeGlass.castShadow = true;
+    perfumeGlass.renderOrder = 2;
+    perfume.add(perfumeGlass);
+
+    const glassBase = new THREE.Mesh(
+      new RoundedBoxGeometry(2.32, .25, 1.08, 8, .1),
+      new THREE.MeshPhysicalMaterial({ color: 0xd9e1dc, transparent: true, opacity: .42, roughness: .13, transmission: .22, thickness: .3, depthWrite: false })
+    );
+    glassBase.position.y = -2.2;
+    glassBase.renderOrder = 2;
+    perfume.add(glassBase);
+
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(.53, .6, .58, 48), glassMaterial);
+    neck.position.y = 1.47;
+    perfume.add(neck);
+    const metal = new THREE.MeshStandardMaterial({ color: 0xd4d0c6, roughness: .18, metalness: .78, envMapIntensity: 1.7 });
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(.57, .57, .2, 48), metal);
+    collar.position.y = 1.73;
+    perfume.add(collar);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.57, .032, 12, 48), metal);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = 1.63;
+    perfume.add(ring);
+
+    const woodCanvas = document.createElement('canvas');
+    woodCanvas.width = 384;
+    woodCanvas.height = 384;
+    const wood = woodCanvas.getContext('2d');
+    const woodGradient = wood.createLinearGradient(0, 0, 384, 0);
+    woodGradient.addColorStop(0, '#68462f');
+    woodGradient.addColorStop(.3, '#b4865e');
+    woodGradient.addColorStop(.58, '#c69a6e');
+    woodGradient.addColorStop(1, '#65432d');
+    wood.fillStyle = woodGradient;
+    wood.fillRect(0, 0, 384, 384);
+    for (let i = 0; i < 54; i++) {
+      const x = i * 7.3;
+      wood.beginPath();
+      wood.moveTo(x, 0);
+      for (let y = 0; y <= 384; y += 10) wood.lineTo(x + Math.sin(y * .04 + i) * (2 + i % 4), y);
+      wood.strokeStyle = `rgba(45,25,12,${.07 + (i % 4) * .02})`;
+      wood.lineWidth = 1 + (i % 3) * .35;
+      wood.stroke();
+    }
+    const woodTexture = new THREE.CanvasTexture(woodCanvas);
+    woodTexture.colorSpace = THREE.SRGBColorSpace;
+    woodTexture.wrapS = woodTexture.wrapT = THREE.RepeatWrapping;
+    woodTexture.repeat.set(1.4, 1);
+    const woodMaterial = new THREE.MeshStandardMaterial({ map: woodTexture, bumpMap: woodTexture, bumpScale: .025, color: 0xd0a176, roughness: .66 });
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(.71, .64, 1.34, 64), woodMaterial);
+    cap.position.y = 2.29;
+    cap.castShadow = true;
+    perfume.add(cap);
+    const capTop = new THREE.Mesh(new THREE.CylinderGeometry(.707, .707, .04, 64), woodMaterial);
+    capTop.position.y = 2.98;
+    perfume.add(capTop);
+
+    const labelCanvas = document.createElement('canvas');
+    labelCanvas.width = 600;
+    labelCanvas.height = 460;
+    const labelContext = labelCanvas.getContext('2d');
+    labelContext.fillStyle = '#e9e2d0';
+    labelContext.fillRect(0, 0, 600, 460);
+    labelContext.strokeStyle = '#aaa18d';
+    labelContext.lineWidth = 4;
+    labelContext.strokeRect(10, 10, 580, 440);
+    labelContext.textAlign = 'center';
+    labelContext.fillStyle = '#4d4a42';
+    labelContext.font = '600 68px "Noto Sans KR", sans-serif';
+    labelContext.fillText('냄새 야호', 300, 202);
+    labelContext.font = '25px Georgia, serif';
+    labelContext.fillText('EARTHY FRESH', 300, 265);
+    labelContext.font = '19px sans-serif';
+    labelContext.fillText('DEODORIZING PERFUME · 50ml', 300, 325);
+    const labelTexture = new THREE.CanvasTexture(labelCanvas);
+    labelTexture.colorSpace = THREE.SRGBColorSpace;
+    const perfumeLabel = new THREE.Mesh(new THREE.PlaneGeometry(1.82, 1.34), new THREE.MeshStandardMaterial({ map: labelTexture, roughness: .82 }));
+    perfumeLabel.position.set(0, -.46, .63);
+    perfumeLabel.renderOrder = 3;
+    perfume.add(perfumeLabel);
+
+    function animatePerfume(time) {
+      const seconds = time * .001;
+      perfume.position.y = Math.sin(seconds * .9) * .035;
+      perfume.rotation.y = -.32 + Math.sin(seconds * .42) * .08;
+      perfume.rotation.z += ((state.spraying ? -.16 : -.06) - perfume.rotation.z) * .08;
+      perfumeRenderer.render(perfumeScene, perfumeCamera);
+      requestAnimationFrame(animatePerfume);
+    }
+    requestAnimationFrame(animatePerfume);
 
     function currentSolution() { return solutions.find(item => state.stench >= item.min && state.stench <= item.max) || solutions[3]; }
 
